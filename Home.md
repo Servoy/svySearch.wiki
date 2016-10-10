@@ -26,5 +26,11 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 ### getQuery
 ### getSearchProvider
 ### getSearchText
+### loadRecords
+### setDateFormat
+### setSearchAllColumns
+### setSearchText
 
-
+## SearchProvider
+### addSubstitution
+### getAlias
