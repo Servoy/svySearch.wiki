@@ -11,6 +11,20 @@ The module consists of one scope, **svySimpleSearch** which contains the methods
 * *returns* SimpleSearch
 ```
 scopes.svySearch.createSimpleSearch(foundset);
+scopes.svySearch.createSimpleSearch(record);
+scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 ```
+
+## SimpleSearch
+
+### addSearchProvider
+### getAllSearchProviders
+### getDataSet
+### getDataSource
+### getDateFormat
+### getFoundSet
+### getQuery
+### getSearchProvider
+### getSearchText
 
 
