@@ -1,0 +1,16 @@
+# API Documentation
+
+**svySearch** is an object-oriented API for parsing user input and applying searches against the data model.
+
+## Creating a search object
+
+The module consists of one scope, **svySimpleSearch** which contains the methods need to create and execute searches.
+
+### createSimpleSearch
+* *param* {String|JSFoundSet|JSRecord} *dataSource* The data source used
+* *returns* SimpleSearch
+```
+scopes.svySearch.createSimpleSearch(foundset);
+```
+
+
