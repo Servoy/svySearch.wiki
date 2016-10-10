@@ -34,3 +34,11 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 ## SearchProvider
 ### addSubstitution
 ### getAlias
+### getDataProviderID
+### getJSTable
+### getSubstitutions
+### isCaseSensitive
+### isImpliedSearch
+### setAlias
+### setCaseSensitive
+### setImpliedSearch 
