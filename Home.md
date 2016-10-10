@@ -19,11 +19,10 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 
 ### addSearchProvider
 * **param** {String} **dataProviderID**
-* **param **{String} [**alias**]
-* **param **{Boolean} [**impliedSearch**]
-* **param **{Boolean} [**caseSensitive**]
-
-### getAllSearchProviders
+* **param** {String} \[**alias**\]
+* **param** {Boolean} \[**impliedSearch**\]
+* **param** {Boolean} \[**caseSensitive**\]
+* **returns** {SearchProvider}
 ### getDataSet
 ### getDataSource
 ### getDateFormat
