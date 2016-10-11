@@ -8,7 +8,7 @@ The module consists of one scope, **svySimpleSearch** which contains the methods
 
 ### createSimpleSearch
 * *param* {String|JSFoundSet|JSRecord} *dataSource* The data source used
-* *returns* SimpleSearch
+* *returns* [SimpleSearch](#simplesearch)
 ```
 scopes.svySearch.createSimpleSearch(foundset);
 scopes.svySearch.createSimpleSearch(record);
