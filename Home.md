@@ -21,7 +21,7 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 Return Type | Method | Description
 ----------- | ------ | -----------
 SearchProvider | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
-Array<SearchProvider> | getAllSearchProviders | Get all search providers for this search object
+Array\<SearchProvider\> | getAllSearchProviders | Get all search providers for this search object
 JSDataSet | getDataSet | Executes the search and returns the results as a JSDataSet
 String | getDataSource | Returns the data source used by the search object
 String | getDateFormat | Returns the date format which is used to parse user input for searching dates
@@ -35,7 +35,7 @@ SimpleSearch | setSearchAllColumns | Sets that all columns are to be searchable
 SimpleSearch | setSearchText | Set the raw, user input to be parsed
 
 ## Method Details
-### addSearchProvider
+## addSearchProvider
 Adds a search provider to the search object. 
 
 **Params**  
@@ -50,6 +50,37 @@ Boolean | **caseSensitive** | Set this to be true to force case-sensitive search
 **Returns** 
     SearchProvider
 
+### getAllSearchProviders
+Get all search providers for this search object
+
+**Returns** 
+    Array\<SearchProvider\>
+
+### getDataSet 
+Executes the search and returns the results as a JSDataSet
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+Number | **maxRows** | The max rows to retrieve | Optional. Default is -1 (unlimited)
+
+**Returns** 
+    JSDataSet
+
+### getDataSource 
+Returns the data source used by the search object
+
+**Returns** 
+    String
+	
+### getDateFormat 
+Returns the date format which is used to parse user input for searching dates
+
+**Returns** 
+    String
+	
+	
 
 # SearchProvider
 
