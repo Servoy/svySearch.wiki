@@ -20,7 +20,7 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 # Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
-SearchProvider | addSearchProvider | Adds a dataprovider to the search object.
+SearchProvider | [**addSearchProvider**](#addSearchProvider) | Adds a dataprovider to the search object.
 JSDataSet | getDataSet | Executes the search and returns the results as a JSDataSet
 String | getDataSource | Returns the data source used by the search object
 String | getDateFormat | Returns the date format which is used to parse user input for searching dates
