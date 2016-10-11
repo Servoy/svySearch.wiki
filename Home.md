@@ -17,10 +17,10 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 
 ## SimpleSearch
 
-# Method Summary
+## Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
-SearchProvider | [**addSearchProvider**](#addSearchProvider) | Adds a dataprovider to the search object.
+SearchProvider | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
 JSDataSet | getDataSet | Executes the search and returns the results as a JSDataSet
 String | getDataSource | Returns the data source used by the search object
 String | getDateFormat | Returns the date format which is used to parse user input for searching dates
@@ -33,7 +33,25 @@ SimpleSearch | setDateFormat | Sets the date formatting which will be used to pa
 SimpleSearch | setSearchAllColumns | Sets that all columns are to be searchable
 SimpleSearch | setSearchText | Set the raw, user input to be parsed
 
-## SearchProvider
+## Method Details
+### addSearchProvider
+Adds a search provider to the search object. 
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **dataProviderID** | The data provider that will be searched. Can be columns, related columns | **Required**
+String | **alias** | The natural language name of the search provider. Used in explicit searches. | Optional. Default is same as data provider
+Boolean | **impliedSearch** | Set this false to indicate that a provider is not searchable unless explicitly referenced | Optional. Default is True
+Boolean | **caseSensitive** | Set this to be true to force case-sensitive search on this search provider | Optional. Default is False
+
+**Returns** 
+    SearchProvider
+
+
+# SearchProvider
+
 ### addSubstitution
 ### getAlias
 ### getDataProviderID
