@@ -15,7 +15,7 @@ scopes.svySearch.createSimpleSearch(record);
 scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 ```
 
-## SimpleSearch
+# SimpleSearch
 
 ## Method Summary
 Return Type | Method | Description
@@ -171,13 +171,19 @@ String | **searchText** | The raw text to be parsed | Required
 	
 # SearchProvider
 
-### addSubstitution
-### getAlias
-### getDataProviderID
-### getJSTable
-### getSubstitutions
-### isCaseSensitive
-### isImpliedSearch
-### setAlias
-### setCaseSensitive
-### setImpliedSearch 
+## Method Summary
+Return Type | Method | Description
+----------- | ------ | -----------
+SearchProvider | [**addSubstitution**](#addSubstitution) | Add a substitution kev-value pair to this search provider
+String | [**getAlias**](#getAlias) | Gets the alias of this search provider.
+String | [**getDataProviderID**](#getDataProviderID) | Gets the data provider ID
+JSColumn | [**getJSColumn**](#getJSColumn) | Get the JSColumn object that corresponds to this search provider
+JSTable | [**getJSTable**](#getJSTable) | Get the JSTable object that corresponds to this search provider
+Array\<String\> | [**getSubstitutionsKeys**](#getSubstitutionsKeys) | Get all the keys for substitutions
+String | [**getSubstitutionValue**](#getSubstitutionValue) | Get the substitution value for a given key
+Boolean | [**isCaseSensitive**](#isCaseSensitive) | Indicates if this SearchProvider is case-sensitive
+Boolean | [**isImpliedSearch**](#isImpliedSearch) | Indicates if this SearchProvider is an implied search
+SearchProvider | [**setAlias**](#setAlias) | Sets the natural language name for this SearchProvider
+SearchProvider | [**setCaseSensitive**](#setCaseSensitive) | Specifies if this SearchProvider will perform case-sensitive searches
+SearchProvider | [**setImpliedSearch**](#setImpliedSearch) | Specifies if this search provider is included in implied search
+
