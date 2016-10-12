@@ -174,17 +174,17 @@ String | **searchText** | The raw text to be parsed | Required
 ## Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
-SearchProvider | [**addSubstitution**](#addSubstitution) | Add a substitution kev-value pair to this search provider
+SearchProvider | [**addSubstitution**](#addsubstitution) | Add a substitution kev-value pair to this search provider
 String | [**getAlias**](#getAlias) | Gets the alias of this search provider.
-String | [**getDataProviderID**](#getDataProviderID) | Gets the data provider ID
-JSColumn | [**getJSColumn**](#getJSColumn) | Get the JSColumn object that corresponds to this search provider
-JSTable | [**getJSTable**](#getJSTable) | Get the JSTable object that corresponds to this search provider
-Array\<String\> | [**getSubstitutionsKeys**](#getSubstitutionsKeys) | Get all the keys for substitutions
-String | [**getSubstitutionValue**](#getSubstitutionValue) | Get the substitution value for a given key
-Boolean | [**isCaseSensitive**](#isCaseSensitive) | Indicates if this SearchProvider is case-sensitive
-Boolean | [**isImpliedSearch**](#isImpliedSearch) | Indicates if this SearchProvider is an implied search
-SearchProvider | [**setAlias**](#setAlias) | Sets the natural language name for this SearchProvider
-SearchProvider | [**setCaseSensitive**](#setCaseSensitive) | Specifies if this SearchProvider will perform case-sensitive searches
+String | [**getDataProviderID**](#getdataproviderid) | Gets the data provider ID
+JSColumn | [**getJSColumn**](#getjscolumn) | Get the JSColumn object that corresponds to this search provider
+JSTable | [**getJSTable**](#getjstable) | Get the JSTable object that corresponds to this search provider
+Array\<String\> | [**getSubstitutionsKeys**](#getsubstitutionskeys) | Get all the keys for substitutions
+String | [**getSubstitutionValue**](#getsubstitutionvalue) | Get the substitution value for a given key
+Boolean | [**isCaseSensitive**](#iscasesensitive) | Indicates if this SearchProvider is case-sensitive
+Boolean | [**isImpliedSearch**](#isimpliedsearch) | Indicates if this SearchProvider is an implied search
+SearchProvider | [**setAlias**](#setalias) | Sets the natural language name for this SearchProvider
+SearchProvider | [**setCaseSensitive**](#setcasesensitive) | Specifies if this SearchProvider will perform case-sensitive searches
 SearchProvider | [**setImpliedSearch**](#setimpliedsearch) | Specifies if this search provider is included in implied search
 
 ## Method Details
