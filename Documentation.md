@@ -2,13 +2,54 @@
 
 **svySearch** is an object-oriented API for parsing user input and applying searches against the data model.
 
-## Creating a search object
+The API consists of the primary class [SimpleSearch](#simplesearch), which models a search on a particular data source and its supporting class, [SearchProvider](#searchprovider), which models th ecomponent of the search that maps to a single data provider.
 
-The module consists of one scope, **svySimpleSearch** which contains the methods need to create and execute searches.
+**Example**
+
+```
+//	create the search object
+var search = scopes.svySearch.createSimpleSearch(foundset);
+
+//	add some data providers
+search.addSearchProvider('shipcity');
+
+//	add related data providers
+search.addSearchProvider('orders_to_customers.companyname');
+search.addSearchProvider('orders_to_order_details.order_details_to_products.productname');
+
+//	add an explicit search provider
+search.addSearchProvider('orderdate')
+	.setAlias('date')
+	.setImpliedSearch(false);
+	
+//	set user input
+search.setSearchText('germany ordered:01/01/1996');
+
+//	execute search in existing foundset
+search.loadRecords(foundset);
+```
+
+
+# svySearch
+A single scope that contains the classes
+
+## Method Summary
 
 ### createSimpleSearch
-* *param* {String|JSFoundSet|JSRecord} *dataSource* The data source used
-* *returns* [SimpleSearch](#simplesearch)
+---
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+Number | **dataSource** | The data source used | Required
+
+**returns** 
+
+[SimpleSearch](#simplesearch)
+
+**example**
+
 ```
 scopes.svySearch.createSimpleSearch(foundset);
 scopes.svySearch.createSimpleSearch(record);
@@ -16,23 +57,24 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 ```
 
 # SimpleSearch
+A class which models a search on a particular data source and its supporting class
 
 ## Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
-SearchProvider | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
-Array\<SearchProvider\> | [**getAllSearchProviders**](#getallsearchproviders) | Get all search providers for this search object
-JSDataSet | [**getDataSet**](#getdataset) | Executes the search and returns the results as a JSDataSet
-String | [**getDataSource**](#getdatasource) | Returns the data source used by the search object
-String | [**getDateFormat**](#getdateformat) | Returns the date format which is used to parse user input for searching dates
-JSFoundSet | [**getFoundSet**](#getfoundset) | Creates a factory foundset, runs the search and returns it
-QBSelect | [**getQuery**](#getquery) | Creates and returns a query object parsed from the user input
-SearchProvider | [**getSearchProvider**](#getsearchprovider) | Gets a SearchProvider by specified name (alias)
-String | [**getSearchText**](#getsearchtext) | Gets the raw, unparsed input text
-Boolean | [**loadRecords**](#loadrecords) | Loads records on the specified foundset.
-SimpleSearch | [**setDateFormat**](#setdateformat) | Sets the date formatting which will be used to parse user input
-SimpleSearch | [**setSearchAllColumns**](#setsearchallcolumns) | Sets that all columns are to be searchable
-SimpleSearch | [**setSearchText**](#setsearchtext) | Set the raw, user input to be parsed
+[SearchProvider](#searchprovider) | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
+[Array](https://wiki.servoy.com/display/DOCS/Array)\<[SearchProvider](#searchprovider)\> | [**getAllSearchProviders**](#getallsearchproviders) | Get all search providers for this search object
+[JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet) | [**getDataSet**](#getdataset) | Executes the search and returns the results as a [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet)
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getDataSource**](#getdatasource) | Returns the data source used by the search object
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getDateFormat**](#getdateformat) | Returns the date format which is used to parse user input for searching dates
+[JSFoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet) | [**getFoundSet**](#getfoundset) | Creates a factory foundset, runs the search and returns it
+[QBSelect](https://wiki.servoy.com/display/DOCS/QBSelect) | [**getQuery**](#getquery) | Creates and returns a query object parsed from the user input
+[SearchProvider](#searchprovider) | [**getSearchProvider**](#getsearchprovider) | Gets a [SearchProvider](#searchprovider) by specified name (alias)
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getSearchText**](#getsearchtext) | Gets the raw, unparsed input text
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | [**loadRecords**](#loadrecords) | Loads records on the specified foundset.
+[SimpleSearch](#simplesearch) | [**setDateFormat**](#setdateformat) | Sets the date formatting which will be used to parse user input
+[SimpleSearch](#simplesearch) | [**setSearchAllColumns**](#setsearchallcolumns) | Sets that all columns are to be searchable
+[SimpleSearch](#simplesearch) | [**setSearchText**](#setsearchtext) | Set the raw, user input to be parsed
 
 ## Method Details
 
@@ -44,24 +86,24 @@ Adds a search provider to the search object.
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **dataProviderID** | The data provider that will be searched. Can be columns, related columns | **Required**
-String | **alias** | The natural language name of the search provider. Used in explicit searches. | Optional. Default is same as data provider
-Boolean | **impliedSearch** | Set this false to indicate that a provider is not searchable unless explicitly referenced | Optional. Default is True
-Boolean | **caseSensitive** | Set this to be true to force case-sensitive search on this search provider | Optional. Default is False
+[String](https://wiki.servoy.com/display/DOCS/String) | **dataProviderID** | The data provider that will be searched. Can be columns, related columns | **Required**
+[String](https://wiki.servoy.com/display/DOCS/String) | **alias** | The natural language name of the search provider. Used in explicit searches. | Optional. Default is same as data provider
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | **impliedSearch** | Set this false to indicate that a provider is not searchable unless explicitly referenced | Optional. Default is True
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | **caseSensitive** | Set this to be true to force case-sensitive search on this search provider | Optional. Default is False
 
 **Returns** 
-    SearchProvider
+    [SearchProvider](#searchprovider)
 
 ### getAllSearchProviders
 ---
 Get all search providers for this search object
 
 **Returns** 
-    Array\<SearchProvider\>
+    [Array](https://wiki.servoy.com/display/DOCS/Array)\<[SearchProvider](#searchprovider)\>
 
 ### getDataSet 
 ---
-Executes the search and returns the results as a JSDataSet
+Executes the search and returns the results as a [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet)
 
 **Params**  
 
@@ -70,55 +112,55 @@ Executes the search and returns the results as a JSDataSet
 Number | **maxRows** | The max rows to retrieve | Optional. Default is -1 (unlimited)
 
 **Returns** 
-    JSDataSet
+    [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet)
 
 ### getDataSource 
 ---
 Returns the data source used by the search object
 
 **Returns** 
-    String
+    [String](https://wiki.servoy.com/display/DOCS/String)
 	
 ### getDateFormat 
 ---
 Returns the date format which is used to parse user input for searching dates
 
 **Returns** 
-    String
+    [String](https://wiki.servoy.com/display/DOCS/String)
 	
 ### getFoundSet
 ---
 Creates a factory foundset, runs the search and returns it
 
 **Returns** 
-    JSFoundSet
+    [JSFoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet)
 	
 ### getQuery
 ---
 Creates and returns a query object parsed from the user input
 
 **Returns** 
-    QBSelect
+    [QBSelect](https://wiki.servoy.com/display/DOCS/QBSelect)
 
 ### getSearchProvider
 ---
-Gets the specified SearchProvider
+Gets the specified [SearchProvider](#searchprovider)
 
 **Params**  
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **aliasOrDataProvider** | The name or alias of the data provider | Required
+[String](https://wiki.servoy.com/display/DOCS/String) | **aliasOrDataProvider** | The name or alias of the data provider | Required
 
 **Returns** 
-    SearchProvider or null if named SearchProvider is not found
+    [SearchProvider](#searchprovider) or null if named [SearchProvider](#searchprovider) is not found
 
 ### getSearchText
 ---
 Gets the raw, unparsed input text
 
 **Returns** 
-    String
+    [String](https://wiki.servoy.com/display/DOCS/String)
 
 ### loadRecords
 ---
@@ -128,10 +170,10 @@ Loads records in the specified foundset
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-JSFoundSet | **foundSet** | The JSFoundSet object upon which to load records | Required	
+[JSFoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet) | **foundSet** | The [JSFoundSet](https://wiki.servoy.com/display/DOCS/JSFoundSet) object upon which to load records | Required	
 	
 **Returns** 
-    Boolean True indicates query was successful, although may have loaded zero records	
+    [Boolean](https://wiki.servoy.com/display/DOCS/Boolean) True indicates query was successful, although may have loaded zero records	
 	
 ### setDateFormat
 ---
@@ -141,10 +183,10 @@ Sets the date formatting which will be used to parse user input
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **format** | The format to use for date searches | Required	
+[String](https://wiki.servoy.com/display/DOCS/String) | **format** | The format to use for date searches | Required	
 
 **Returns** 
-    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+    [SimpleSearch](#simplesearch) Returns this [SimpleSearch](#simplesearch) for convenience, method chaining
 
 ### setSearchAllColumns
 ---
@@ -153,7 +195,7 @@ Sets that all columns are to be searchable
 This should be called **before** adding any additional, related search providers	
 	
 **Returns** 
-    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+    [SimpleSearch](#simplesearch) Returns this [SimpleSearch](#simplesearch) for convenience, method chaining
 	
 ### setSearchText
 ---
@@ -163,29 +205,30 @@ Set the raw, user input to be parsed
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **searchText** | The raw text to be parsed | Required		
+[String](https://wiki.servoy.com/display/DOCS/String) | **searchText** | The raw text to be parsed | Required		
 	
 **Returns** 
-    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+    [SimpleSearch](#simplesearch) Returns this [SimpleSearch](#simplesearch) for convenience, method chaining
 	
 	
-# SearchProvider
+# [SearchProvider](#searchprovider)
+A class which models the component of the search that maps to a single data provider.
 
 ## Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
-SearchProvider | [**addSubstitution**](#addsubstitution) | Add a substitution kev-value pair to this search provider
-String | [**getAlias**](#getAlias) | Gets the alias of this search provider.
-String | [**getDataProviderID**](#getdataproviderid) | Gets the data provider ID
+[SearchProvider](#searchprovider) | [**addSubstitution**](#addsubstitution) | Add a substitution kev-value pair to this search provider
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getAlias**](#getAlias) | Gets the alias of this search provider.
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getDataProviderID**](#getdataproviderid) | Gets the data provider ID
 JSColumn | [**getJSColumn**](#getjscolumn) | Get the JSColumn object that corresponds to this search provider
 JSTable | [**getJSTable**](#getjstable) | Get the JSTable object that corresponds to this search provider
-Array\<String\> | [**getSubstitutionsKeys**](#getsubstitutionskeys) | Get all the keys for substitutions
-String | [**getSubstitutionValue**](#getsubstitutionvalue) | Get the substitution value for a given key
-Boolean | [**isCaseSensitive**](#iscasesensitive) | Indicates if this SearchProvider is case-sensitive
-Boolean | [**isImpliedSearch**](#isimpliedsearch) | Indicates if this SearchProvider is an implied search
-SearchProvider | [**setAlias**](#setalias) | Sets the natural language name for this SearchProvider
-SearchProvider | [**setCaseSensitive**](#setcasesensitive) | Specifies if this SearchProvider will perform case-sensitive searches
-SearchProvider | [**setImpliedSearch**](#setimpliedsearch) | Specifies if this search provider is included in implied search
+[Array](https://wiki.servoy.com/display/DOCS/Array)\<[String](https://wiki.servoy.com/display/DOCS/String)\> | [**getSubstitutionsKeys**](#getsubstitutionskeys) | Get all the keys for substitutions
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getSubstitutionValue**](#getsubstitutionvalue) | Get the substitution value for a given key
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | [**isCaseSensitive**](#iscasesensitive) | Indicates if this [SearchProvider](#searchprovider) is case-sensitive
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | [**isImpliedSearch**](#isimpliedsearch) | Indicates if this [SearchProvider](#searchprovider) is an implied search
+[SearchProvider](#searchprovider) | [**setAlias**](#setalias) | Sets the natural language name for this [SearchProvider](#searchprovider)
+[SearchProvider](#searchprovider) | [**setCaseSensitive**](#setcasesensitive) | Specifies if this [SearchProvider](#searchprovider) will perform case-sensitive searches
+[SearchProvider](#searchprovider) | [**setImpliedSearch**](#setimpliedsearch) | Specifies if this search provider is included in implied search
 
 ## Method Details
 
@@ -201,25 +244,25 @@ A typical use case involves parsing a value list display value
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **key** | A string to be replaced | Required	
-String | **value** | The value to replace it with | Required
+[String](https://wiki.servoy.com/display/DOCS/String) | **key** | A string to be replaced | Required	
+[String](https://wiki.servoy.com/display/DOCS/String) | **value** | The value to replace it with | Required
 	
 **Returns** 
-    SearchProvider this SearchProvider for convenience, method chaining
+    [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
 	
 ### getAlias	
 ---
 Gets the alias of this search provider.
 
 **Returns** 
-    String The alias, or null if none was specified
+    [String](https://wiki.servoy.com/display/DOCS/String) The alias, or null if none was specified
 
 ### getDataProviderID	
 ---
 Gets the data provider ID
 
 **Returns** 
-    String The data provider which will be searched
+    [String](https://wiki.servoy.com/display/DOCS/String) The data provider which will be searched
 	
 ### getJSColumn	
 ---
@@ -241,7 +284,7 @@ Get the JSTable object that corresponds to this search provider
 Get all the keys for substitutions
 
 **Returns** 
-    Array<String>
+    [Array](https://wiki.servoy.com/display/DOCS/Array)<[String](https://wiki.servoy.com/display/DOCS/String)>
 
 ### getSubstitutionValue	
 ---
@@ -251,29 +294,29 @@ Get the substitution value for a given key
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **key** | The substitution key | Required	
+[String](https://wiki.servoy.com/display/DOCS/String) | **key** | The substitution key | Required	
 
 **Returns** 
-    String
+    [String](https://wiki.servoy.com/display/DOCS/String)
 
 
 ### isCaseSensitive	
 ---
-Indicates if this SearchProvider is case-sensitive
+Indicates if this [SearchProvider](#searchprovider) is case-sensitive
 
 **Returns** 
-    Boolean
+    [Boolean](https://wiki.servoy.com/display/DOCS/Boolean)
 
 ### isImpliedSearch	
 ---
-Indicates if this SearchProvider is an implied search
+Indicates if this [SearchProvider](#searchprovider) is an implied search
 
 **Returns** 
-    Boolean
+    [Boolean](https://wiki.servoy.com/display/DOCS/Boolean)
 
 ### setAlias	
 ---
-Sets the natural language name for this SearchProvider
+Sets the natural language name for this [SearchProvider](#searchprovider)
 
 The alias can be used in explicit searches
 
@@ -281,23 +324,23 @@ The alias can be used in explicit searches
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-String | **alias** | The alias | Required	
+[String](https://wiki.servoy.com/display/DOCS/String) | **alias** | The alias | Required	
 
 **Returns** 
-    SearchProvider this SearchProvider for convenience, method chaining
+    [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
 
 ### setCaseSensitive	
 ---
-Specifies if this SearchProvider will perform case-sensitive searches
+Specifies if this [SearchProvider](#searchprovider) will perform case-sensitive searches
 
 **Params**
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-Boolean | **caseSensitive** | The value for case-sensitive | Required	
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | **caseSensitive** | The value for case-sensitive | Required	
 
 **Returns** 
-    SearchProvider this SearchProvider for convenience, method chaining
+    [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
 
 ### setImpliedSearch	
 ---
@@ -311,7 +354,7 @@ A value of **false** indicates that provider will ONLY be searched when used in 
 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
-Boolean | **impliedSearch** | The value for implied search | Required	
+[Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | **impliedSearch** | The value for implied search | Required	
 
 **Returns** 
-    SearchProvider this SearchProvider for convenience, method chaining
+    [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
