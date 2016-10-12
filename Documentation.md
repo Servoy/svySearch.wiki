@@ -187,3 +187,131 @@ SearchProvider | [**setAlias**](#setAlias) | Sets the natural language name for 
 SearchProvider | [**setCaseSensitive**](#setCaseSensitive) | Specifies if this SearchProvider will perform case-sensitive searches
 SearchProvider | [**setImpliedSearch**](#setImpliedSearch) | Specifies if this search provider is included in implied search
 
+## Method Details
+
+### addSubstitution	
+---
+Add a substitution kev-value pair to this search provider
+
+Substitutions provide replacement capability for user input.
+
+A typical use case involves parsing a value list display value
+
+**Params** 
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **key** | A string to be replaced | Required	
+String | **value** | The value to replace it with | Required
+	
+**Returns** 
+    SearchProvider this SearchProvider for convenience, method chaining
+	
+### getAlias	
+---
+Gets the alias of this search provider.
+
+**Returns** 
+    String The alias, or null if none was specified
+
+### getDataProviderID	
+---
+Gets the data provider ID
+
+**Returns** 
+    String The data provider which will be searched
+	
+### getJSColumn	
+---
+Get the JSColumn object that corresponds to this search provider
+
+**Returns** 
+    JSColumn
+
+
+### getJSTable	
+---
+Get the JSTable object that corresponds to this search provider
+
+**Returns** 
+    JSTable
+
+### getSubstitutionsKeys	
+---
+Get all the keys for substitutions
+
+**Returns** 
+    Array<String>
+
+### getSubstitutionValue	
+---
+Get the substitution value for a given key
+
+**Params**
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **key** | The substitution key | Required	
+
+**Returns** 
+    String
+
+
+### isCaseSensitive	
+---
+Indicates if this SearchProvider is case-sensitive
+
+**Returns** 
+    Boolean
+
+### isImpliedSearch	
+---
+Indicates if this SearchProvider is an implied search
+
+**Returns** 
+    Boolean
+
+### setAlias	
+---
+Sets the natural language name for this SearchProvider
+
+The alias can be used in explicit searches
+
+**Params**
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **alias** | The alias | Required	
+
+**Returns** 
+    SearchProvider this SearchProvider for convenience, method chaining
+
+### setCaseSensitive	
+---
+Specifies if this SearchProvider will perform case-sensitive searches
+
+**Params**
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+Boolean | **caseSensitive** | The value for case-sensitive | Required	
+
+**Returns** 
+    SearchProvider this SearchProvider for convenience, method chaining
+
+### setImpliedSearch	
+---
+Specifies if this search provider is included in implied search
+
+A value of **true** indicates that the provider will always be searched
+
+A value of **false** indicates that provider will ONLY be searched when used in explicit field matching
+
+**Params**
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+Boolean | **impliedSearch** | The value for implied search | Required	
+
+**Returns** 
+    SearchProvider this SearchProvider for convenience, method chaining
