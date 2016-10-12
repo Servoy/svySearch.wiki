@@ -185,7 +185,7 @@ Boolean | [**isCaseSensitive**](#isCaseSensitive) | Indicates if this SearchProv
 Boolean | [**isImpliedSearch**](#isImpliedSearch) | Indicates if this SearchProvider is an implied search
 SearchProvider | [**setAlias**](#setAlias) | Sets the natural language name for this SearchProvider
 SearchProvider | [**setCaseSensitive**](#setCaseSensitive) | Specifies if this SearchProvider will perform case-sensitive searches
-SearchProvider | [**setImpliedSearch**](#setImpliedSearch) | Specifies if this search provider is included in implied search
+SearchProvider | [**setImpliedSearch**](#setimpliedsearch) | Specifies if this search provider is included in implied search
 
 ## Method Details
 
