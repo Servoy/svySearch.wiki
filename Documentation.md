@@ -35,7 +35,9 @@ SimpleSearch | setSearchAllColumns | Sets that all columns are to be searchable
 SimpleSearch | setSearchText | Set the raw, user input to be parsed
 
 ## Method Details
-## addSearchProvider
+
+### addSearchProvider
+---
 Adds a search provider to the search object. 
 
 **Params**  
@@ -51,12 +53,14 @@ Boolean | **caseSensitive** | Set this to be true to force case-sensitive search
     SearchProvider
 
 ### getAllSearchProviders
+---
 Get all search providers for this search object
 
 **Returns** 
     Array\<SearchProvider\>
 
 ### getDataSet 
+---
 Executes the search and returns the results as a JSDataSet
 
 **Params**  
@@ -69,19 +73,102 @@ Number | **maxRows** | The max rows to retrieve | Optional. Default is -1 (unlim
     JSDataSet
 
 ### getDataSource 
+---
 Returns the data source used by the search object
 
 **Returns** 
     String
 	
 ### getDateFormat 
+---
 Returns the date format which is used to parse user input for searching dates
 
 **Returns** 
     String
 	
-	
+### getFoundSet
+---
+Creates a factory foundset, runs the search and returns it
 
+**Returns** 
+    JSFoundSet
+	
+### getQuery
+---
+Creates and returns a query object parsed from the user input
+
+**Returns** 
+    QBSelect
+
+### getSearchProvider
+---
+Gets the specified SearchProvider
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **aliasOrDataProvider** | The name or alias of the data provider | Required
+
+**Returns** 
+    SearchProvider or null if named SearchProvider is not found
+
+### getSearchText
+---
+Gets the raw, unparsed input text
+
+**Returns** 
+    String
+
+### loadRecords
+---
+Loads records in the specified foundset
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+JSFoundSet | **foundSet** | The JSFoundSet object upon which to load records | Required	
+	
+**Returns** 
+    Boolean True indicates query was successful, although may have loaded zero records	
+	
+### setDateFormat
+---
+Sets the date formatting which will be used to parse user input
+
+**Params** 
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **format** | The format to use for date searches | Required	
+
+**Returns** 
+    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+
+### setSearchAllColumns
+---
+Sets that all columns are to be searchable
+
+This should be called **before** adding any additional, related search providers	
+	
+**Returns** 
+    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+	
+### setSearchText
+---
+Set the raw, user input to be parsed
+
+**Params** 
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+String | **searchText** | The raw text to be parsed | Required		
+	
+**Returns** 
+    SimpleSearch Returns this SimpleSearch for convenience, method chaining
+	
+	
 # SearchProvider
 
 ### addSubstitution
