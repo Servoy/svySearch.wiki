@@ -21,18 +21,18 @@ scopes.svySearch.createSimpleSearch('db:/example_data/orders');
 Return Type | Method | Description
 ----------- | ------ | -----------
 SearchProvider | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
-Array\<SearchProvider\> | getAllSearchProviders | Get all search providers for this search object
-JSDataSet | getDataSet | Executes the search and returns the results as a JSDataSet
-String | getDataSource | Returns the data source used by the search object
-String | getDateFormat | Returns the date format which is used to parse user input for searching dates
-JSFoundSet | getFoundSet | Creates a factory foundset, runs the search and returns it
-QBSelect | getQuery | Creates and returns a query object parsed from the user input
-SearchProvider | getSearchProvider | Gets a SearchProvider by specified name (alias)
-String | getSearchText | Gets the raw, unparsed input text
-Boolean | loadRecords | Loads records on the specified foundset.
-SimpleSearch | setDateFormat | Sets the date formatting which will be used to parse user input
-SimpleSearch | setSearchAllColumns | Sets that all columns are to be searchable
-SimpleSearch | setSearchText | Set the raw, user input to be parsed
+Array\<SearchProvider\> | [**getAllSearchProviders**](#getallsearchproviders) | Get all search providers for this search object
+JSDataSet | [**getDataSet**](#getdataset) | Executes the search and returns the results as a JSDataSet
+String | [**getDataSource**](#getdatasource) | Returns the data source used by the search object
+String | [**getDateFormat**](#getdateformat) | Returns the date format which is used to parse user input for searching dates
+JSFoundSet | [**getFoundSet**](#getfoundset) | Creates a factory foundset, runs the search and returns it
+QBSelect | [**getQuery**](#getquery) | Creates and returns a query object parsed from the user input
+SearchProvider | [**getSearchProvider**](#getsearchprovider) | Gets a SearchProvider by specified name (alias)
+String | [**getSearchText**](#getsearchtext) | Gets the raw, unparsed input text
+Boolean | [**loadRecords**](#loadrecords) | Loads records on the specified foundset.
+SimpleSearch | [**setDateFormat**](#setdateformat) | Sets the date formatting which will be used to parse user input
+SimpleSearch | [**setSearchAllColumns**](#setsearchallcolumns) | Sets that all columns are to be searchable
+SimpleSearch | [**setSearchText**](#setsearchtext) | Set the raw, user input to be parsed
 
 ## Method Details
 
