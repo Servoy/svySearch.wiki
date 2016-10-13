@@ -1,3 +1,14 @@
+Welcome to the **svySearch** wiki! This wiki provides comprehensive documentation to using the **svySearch** module. This module is designed to parse natural-language text input and apply it to developer-specified patterns for searching.
+
+**Table of Contents**
+
+* [Parsing Rules](#parsing-rules)
+* [API Documentation](#api-documentation)
+  - [svySearch Scope](#svysearch)
+  - [SimpleSearch Class](#simplesearch)
+  - [SearchProvider Class](#searchprovider)
+
+
 ## Parsing Rules
 Text is parsed according to some general patterns. String fragments are matched against developer-specified [SearchProvider](#searchprovider), which map some rules to how certain columns are searched.
 
