@@ -1,3 +1,77 @@
+## Parsing Rules
+Text is parsed according to some general patterns. String fragments are matched against developer-specified [SearchProvider](#searchprovider), which map some rules to how certain columns are searched.
+
+**Patterns**
+
+* [Tokens](#tokens): Parsing input for individual words
+* [Quoted Strings](#quoted-strings): Used to escape token separators
+* [Aliases](#aliases): Used to explicitly referenes a single [SearchProvider](#searchprovider)
+* [Operators](#operators): For comparisons other than the default LIKE/Contains
+* [Substitutions](#substitutions): Dynamically match and replace input text, ideal for converting value list values into stored values
+
+### Tokens
+---
+Words separated by white space will be treated as separate tokens. ALL tokens must match ANY [SearchProvider](#searchprovider).
+
+**Example**
+```
+John Smith // matches "John Smith", "Smithers Johnson", "John Doe" at "Smithefield Road", etc
+```
+
+### Quoted Strings
+---
+Use double quotes to escape tokenization
+
+**Example**
+```
+"John Smith" // matches only "John Smith" and not "Smithers Johnson", "John Doe" at "Smithefield Road", etc
+```
+
+### Aliases
+---
+Any [SearchProvider](#searchprovider) can be explicitly searched using the data provider name or alias. Aliases are specified left or a ':' character. Additionally, some [SearchProvider](#searchprovider) can be specified as explicit-only, meaning the field is not searched unless the user performs an alias-based search. This can be useful for date fields
+
+**Example**
+```
+last-name:smith // matches "John Smith", but not John Doe at "Smithefield Road", etc.
+```
+
+### Operators
+---
+By default, all searches are LIKE/Contains for Strings and strict "=" for Numbers and Dates. However, additional operators may be specified at the beginning of a token (except for the BETWEEN operator)
+
+Operator | Name | Summary
+-------- | ---- | -------
+\- | Exclude | Excludes the token from the search using a NOT LIKE for Strings and NOT EQUAL for Numbers and Dates
++ | Exact | Performs an exact match in lieu of a LIKE
+\> | Greater-Than | Matches all values greater than the specified token
+\>= | Greater-Than-Or-Equal | Matches all values greater than or equal to the specified token
+\< | Less-Than | Matches all values less than the specified token
+\<= | Less-Than-Or-Equal | Matches all values less than or equal to the specified token
+\... | Between | Matches all values between the two operands
+
+**Example**
+```
+john -smith   // matches "John Doe" and "Suxy Johnson" but not "John Smith"
++john         // matches "John Doe", but not "Suzy Johnson"
+freight:>100  // matches any freight greater than $100
+freight:>=100 // matches any freight greater or equal to $100
+order-date:<01-01-1997  // matches any date less than 01-01-1997
+order-date:<=01-01-1997  // matches any date less than or equal to 01-01-1997
+order-date:01-01-1997...12-31-1997  // matches any date during the year of 1997
+```
+
+### Substitutions
+---
+
+Substitutions can be applied dynamically to match and replace string fragments within user input. This is ideal for allowing users to express custom ValueList display values in their searches, and have those values resolved to the actual stored/DB value
+
+**Example**
+```
+user-type:admin // where "admin" is substituted to some stored value, for example "1"
+```
+
+
 # API Documentation
 
 **svySearch** is an object-oriented API for parsing user input and applying searches against the data model.
