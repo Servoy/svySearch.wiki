@@ -29,7 +29,7 @@ Words separated by white space will be treated as separate tokens. ALL tokens mu
 John Smith // matches "John Smith", "Smithers Johnson", "John Doe" at "Smithefield Road", etc
 ```
 
-**NOTE**: _Multiple tokens that match on the same SearchProvider are not currently supported and may result in no records. This cannot be easily supported, because when a SearchProvider is compared to multiple tokens, we cannot know which token(s) matched, and therefore, cannot guarantee the contract for matching ALL tokens._
+**NOTE**: _Multiple tokens that match on the same **related** SearchProvider are not currently supported and may result in no records. This cannot be easily supported, because when a SearchProvider is compared to multiple tokens, we cannot know which token(s) matched, and therefore, cannot guarantee the contract for matching ALL tokens._
 
 ### Quoted Strings
 ---
