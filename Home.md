@@ -56,7 +56,7 @@ By default, all searches are LIKE/Contains for Strings and strict "=" for Number
 Operator | Name | Summary
 -------- | ---- | -------
 \- | Exclude | Excludes the token from the search using a NOT LIKE for Strings and NOT EQUAL for Numbers and Dates
-+ | Exact | Performs an exact match in lieu of a LIKE
+\+ | Exact | Performs an exact match in lieu of a LIKE
 \> | Greater-Than | Matches all values greater than the specified token
 \>= | Greater-Than-Or-Equal | Matches all values greater than or equal to the specified token
 \< | Less-Than | Matches all values less than the specified token
