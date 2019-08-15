@@ -309,6 +309,7 @@ Return Type | Method | Description
 [String](https://wiki.servoy.com/display/DOCS/String) | [**getDataProviderID**](#getdataproviderid) | Gets the data provider ID
 JSColumn | [**getJSColumn**](#getjscolumn) | Get the JSColumn object that corresponds to this search provider
 JSTable | [**getJSTable**](#getjstable) | Get the JSTable object that corresponds to this search provider
+[String](https://wiki.servoy.com/display/DOCS/String) | [**getStringMatching**](#getstringmatching) | gets the String matching mode for this [SearchProvider](#searchprovider)
 [Array](https://wiki.servoy.com/display/DOCS/Array)\<[String](https://wiki.servoy.com/display/DOCS/String)\> | [**getSubstitutionsKeys**](#getsubstitutionskeys) | Get all the keys for substitutions
 [String](https://wiki.servoy.com/display/DOCS/String) | [**getSubstitutionValue**](#getsubstitutionvalue) | Get the substitution value for a given key
 [Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | [**isCaseSensitive**](#iscasesensitive) | Indicates if this [SearchProvider](#searchprovider) is case-sensitive
@@ -316,7 +317,7 @@ JSTable | [**getJSTable**](#getjstable) | Get the JSTable object that correspond
 [SearchProvider](#searchprovider) | [**setAlias**](#setalias) | Sets the natural language name for this [SearchProvider](#searchprovider)
 [SearchProvider](#searchprovider) | [**setCaseSensitive**](#setcasesensitive) | Specifies if this [SearchProvider](#searchprovider) will perform case-sensitive searches
 [SearchProvider](#searchprovider) | [**setImpliedSearch**](#setimpliedsearch) | Specifies if this search provider is included in implied search
-
+[SearchProvider](#searchprovider) | [**setStringMatching**](#setstringmatching) | Sets the String matching mode for this [SearchProvider](#searchprovider)
 ## Method Details
 
 ### addSubstitution	
@@ -365,6 +366,13 @@ Get the JSTable object that corresponds to this search provider
 
 **Returns** 
     JSTable
+
+### getStringMatching	
+---
+Get the matching mode for this search provider.
+
+**Returns** 
+    [String](https://wiki.servoy.com/display/DOCS/String)
 
 ### getSubstitutionsKeys	
 ---
@@ -442,6 +450,19 @@ A value of **false** indicates that provider will ONLY be searched when used in 
 | Type | Name | Summary | Required
 | ---- | ---- | ------- | --------
 [Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | **impliedSearch** | The value for implied search | Required	
+
+**Returns** 
+    [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
+
+### setStringMatching	
+---
+Sets the string matching mode for this SearchProvider
+
+**Params**
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+[String](https://wiki.servoy.com/display/DOCS/String) | **stringMatching** | The desired matching mode | Required	
 
 **Returns** 
     [SearchProvider](#searchprovider) this [SearchProvider](#searchprovider) for convenience, method chaining
