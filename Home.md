@@ -149,8 +149,10 @@ A class which models a search on a particular data source and its supporting cla
 ## Method Summary
 Return Type | Method | Description
 ----------- | ------ | -----------
+[SimpleSearch](#simplesearch) | [**addAlternateDateFormat**](#addalternatedateformat) | Add alternative date format which is used to parse user input for searching dates in addition to the default format.
 [SearchProvider](#searchprovider) | [**addSearchProvider**](#addsearchprovider) | Adds a dataprovider to the search object.
 [Array](https://wiki.servoy.com/display/DOCS/Array)\<[SearchProvider](#searchprovider)\> | [**getAllSearchProviders**](#getallsearchproviders) | Get all search providers for this search object
+[Array](https://wiki.servoy.com/display/DOCS/Array)\<String\> | [**getAlternateDateFormats**](#getalternatedateformats) | Returns the alternate date format which is used to parse user input for searching dates in addition to the default format.
 [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet) | [**getDataSet**](#getdataset) | Executes the search and returns the results as a [JSDataSet](https://wiki.servoy.com/display/DOCS/JSDataSet)
 [String](https://wiki.servoy.com/display/DOCS/String) | [**getDataSource**](#getdatasource) | Returns the data source used by the search object
 [String](https://wiki.servoy.com/display/DOCS/String) | [**getDateFormat**](#getdateformat) | Returns the date format which is used to parse user input for searching dates
@@ -159,6 +161,7 @@ Return Type | Method | Description
 [SearchProvider](#searchprovider) | [**getSearchProvider**](#getsearchprovider) | Gets a [SearchProvider](#searchprovider) by specified name (alias)
 [String](https://wiki.servoy.com/display/DOCS/String) | [**getSearchText**](#getsearchtext) | Gets the raw, unparsed input text
 [Boolean](https://wiki.servoy.com/display/DOCS/Boolean) | [**loadRecords**](#loadrecords) | Loads records on the specified foundset.
+[SimpleSearch](#simplesearch) | [**removeAlternateDateFormat**](#removealternatedateformat) | Remove alternative date format which is used to parse user input for searching dates in addition to the default format.
 [SimpleSearch](#simplesearch) | [**setDateFormat**](#setdateformat) | Sets the date formatting which will be used to parse user input
 [SimpleSearch](#simplesearch) | [**setSearchAllColumns**](#setsearchallcolumns) | Sets that all columns are to be searchable
 [SimpleSearch](#simplesearch) | [**setSearchText**](#setsearchtext) | Set the raw, user input to be parsed
