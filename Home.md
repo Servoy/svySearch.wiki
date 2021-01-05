@@ -204,7 +204,7 @@ Get all search providers for this search object
 **Returns** 
     [Array](https://wiki.servoy.com/display/DOCS/Array)\<[SearchProvider](#searchprovider)\>
 
-### getAlternateDateFormat
+### getAlternateDateFormats
 ---
 Returns the alternate date format which is used to parse user input for searching dates in addition to the default format.
 
