@@ -168,6 +168,19 @@ Return Type | Method | Description
 
 ## Method Details
 
+### addAlternateDateFormat
+---
+Add alternative date format which is used to parse user input for searching dates in addition to the default format.
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+[String](https://wiki.servoy.com/display/DOCS/String) | **format** | any date format pattern that will result in a well defined time interval to search for (e.g. MM-yyyy will look for beginning of month to end of month) | **Required**
+
+**Returns** 
+    [SimpleSearch](#simplesearch)
+
 ### addSearchProvider
 ---
 Adds a search provider to the search object. 
@@ -190,6 +203,13 @@ Get all search providers for this search object
 
 **Returns** 
     [Array](https://wiki.servoy.com/display/DOCS/Array)\<[SearchProvider](#searchprovider)\>
+
+### getAllAlternateDateFormat
+---
+Returns the alternate date format which is used to parse user input for searching dates in addition to the default format.
+
+**Returns** 
+    Array<String>
 
 ### getDataSet 
 ---
