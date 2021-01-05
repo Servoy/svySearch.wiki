@@ -181,6 +181,22 @@ Add alternative date format which is used to parse user input for searching date
 **Returns** 
     [SimpleSearch](#simplesearch)
 
+**Example**
+
+```
+ simpleSearch.addAlternateDateFormat("dd/MM/yyyy");
+ simpleSearch.addAlternateDateFormat("MM-yyyy");
+ simpleSearch.addAlternateDateFormat("MM/yyyy");
+ simpleSearch.addAlternateDateFormat("MMM yyyy");
+ simpleSearch.addAlternateDateFormat("MMMM yyyy");
+ simpleSearch.addAlternateDateFormat("yyyy");
+ ...
+ 
+ //The following are invalid formats
+ // simpleSearch.addAlternateDateFormat("dd/yyyy"); will throw an exception
+ // simpleSearch.addAlternateDateFormat("MM"); will throw an exception
+```
+
 ### addSearchProvider
 ---
 Adds a search provider to the search object. 
@@ -209,7 +225,7 @@ Get all search providers for this search object
 Returns the alternate date format which is used to parse user input for searching dates in addition to the default format.
 
 **Returns** 
-    Array<String>
+    [Array](https://wiki.servoy.com/display/DOCS/Array)\<String\>
 
 ### getDataSet 
 ---
@@ -285,6 +301,20 @@ Loads records in the specified foundset
 **Returns** 
     [Boolean](https://wiki.servoy.com/display/DOCS/Boolean) True indicates query was successful, although may have loaded zero records	
 	
+### removeAlternateDateFormat
+---
+Remove alternative date format which is used to parse user input for searching dates in addition to the default format.
+
+**Params**  
+
+| Type | Name | Summary | Required
+| ---- | ---- | ------- | --------
+[String](https://wiki.servoy.com/display/DOCS/String) | **format** | the alternate date format to be removed | **Required**
+
+**Returns** 
+    [SimpleSearch](#simplesearch)
+
+
 ### setDateFormat
 ---
 Sets the date formatting which will be used to parse user input
