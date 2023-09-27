@@ -87,6 +87,22 @@ order-date:<=01-01-1997  // matches any date less than or equal to 01-01-1997
 order-date:01-01-1997...12-31-1997  // matches any date during the year of 1997
 ```
 
+### Case Sensitivity
+
+By default, for all search providers, text search will be non case-sensitive; for instance a search with text 'Servoy' will find a match for either 'SERVOY', 'sErVoy', 'servoy'. Each search provider can be configured to be case-sensitve or not ( see [setCaseSensitive](#setcasesensitive)). 
+Note that case-sensitive search will be performed using the UPPER function modifier; this can have a relevant impact on the perfomance of the search queries.
+
+
+***New Case Sensitivity Default**
+
+Available since v2022.3.0
+
+You can change the default behavior to be case-sensitive using the user property user.svy.search.defaultCaseSensitivity=true. The user property can be set in the user.properties setting of the admin-page or directly in the servoy.properties file used for the deployed Servoy instance.
+
+```
+user.svy.search.defaultCaseSensitivity=true
+```
+
 ### Substitutions
 
 ---
